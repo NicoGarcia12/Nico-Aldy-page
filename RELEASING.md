@@ -1,10 +1,10 @@
 # Cómo se versiona y publica este proyecto
 
-Este repo usa un flujo `develop` → `release` → `master`.
+Este repo usa un flujo `develop` → `release` → `main`.
 
 ## Trabajo del día a día
 
-Todo el trabajo (features, fixes) se ramifica y mergea contra `develop`. `master` está protegida (esto ya estaba configurado de antes en este repo): nadie puede pushear directo ni mergear sin que:
+Todo el trabajo (features, fixes) se ramifica y mergea contra `develop`. `main` está protegida (esto ya estaba configurado de antes en este repo): nadie puede pushear directo ni mergear sin que:
 
 - Haya un Pull Request (no hace falta que nadie lo apruebe, pero sí que exista).
 - Pasen los checks de CI: `quality`, `e2e-smoke`.
@@ -18,7 +18,7 @@ Todo el trabajo (features, fixes) se ramifica y mergea contra `develop`. `master
    - Crea la rama `release/X.Y.Z`, ya con el número puesto.
    - Genera/actualiza `CHANGELOG.md` (formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)), separado en `Added` / `Fixed` / `Changed` / etc.
    - Bumpea la versión en `package.json`.
-   - Abre el PR `release/X.Y.Z → master`.
+   - Abre el PR `release/X.Y.Z → main`.
 3. Revisá el PR (podés editar el `CHANGELOG.md` a mano si algo quedó raro) y mergealo cuando quieras.
 
 ## Qué pasa al mergear el release
@@ -27,7 +27,7 @@ Automático, sin que hagas nada más:
 
 - Se crea el tag `vX.Y.Z`.
 - Se publica el **Release** en GitHub con la sección nueva del changelog como notas.
-- `master` se mergea de vuelta a `develop`, para que no se desincronicen.
+- `main` se mergea de vuelta a `develop`, para que no se desincronicen.
 
 ## Para que el changelog salga bien
 
